@@ -54,33 +54,3 @@ app/
 ├── Http/Resources/  TaskResource, ProjectResource
 └── Console/Commands SendDeadlineReminders
 ```
-
-## Tech Stack
-- Laravel 12, PHP 8.2+
-- SQLite (dev) / MySQL
-- Blade + Tailwind (Breeze)
-- Queue driver: `database`
-- Testing: Pest
-- Debug: Telescope
-
-## Getting Started
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate
-npm install && npm run dev
-php artisan serve
-```
-
-## Roadmap (one feature = one commit/branch)
-1. Project setup + auth
-2. Models, migrations, relations, seeders
-3. CRUD + Form Requests
-4. Policies & authorization
-5. Events, Listeners, Notifications, Queue
-6. Observer + activity log
-7. Deadline reminder scheduler
-8. API + Sanctum
-9. Test suite
-10. *(Bonus)* a "fat controller" version on a separate branch for comparison
