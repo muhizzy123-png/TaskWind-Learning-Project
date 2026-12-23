@@ -1,3 +1,3 @@
-@props(['disabled' => false])
+@props(['disabled' => false, 'invalid' => false])
 
-<input @disabled($disabled) {{ $attributes->merge(['class' => 'border-gray-300 focus:border-pine focus:ring-pine rounded-md shadow-sm']) }}>
+<input @disabled($disabled) @if ($invalid) aria-invalid="true" @endif {{ $attributes->merge(['class' => 'field']) }}>
