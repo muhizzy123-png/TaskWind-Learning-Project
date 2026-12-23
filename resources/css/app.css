@@ -1,3 +1,59 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    /* Buttons. Use the x-*-button components, or these classes on a link. */
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-transparent px-5 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply bg-pine text-white enabled:hover:bg-pine-dark;
+    }
+
+    .btn-secondary {
+        @apply border-edge bg-white text-ink enabled:hover:bg-cloud;
+    }
+
+    .btn-danger {
+        @apply bg-danger text-white enabled:hover:bg-danger-dark focus-visible:ring-danger;
+    }
+
+    a.btn-primary:hover {
+        @apply bg-pine-dark;
+    }
+
+    a.btn-secondary:hover {
+        @apply bg-cloud;
+    }
+
+    /* Text inputs, selects and textareas share one look. */
+    .field {
+        @apply min-h-11 rounded-xl border-edge bg-white px-3.5 py-2 text-base text-ink placeholder:text-muted focus:border-pine focus:ring-1 focus:ring-pine disabled:cursor-not-allowed disabled:bg-cloud disabled:text-muted;
+    }
+
+    select.field {
+        @apply pr-10;
+    }
+
+    .field[aria-invalid='true'] {
+        @apply border-danger focus:border-danger focus:ring-danger;
+    }
+
+    /* Status colours, shared by the read-only badge and the select. */
+    [data-status='todo'] {
+        @apply bg-cloud;
+        --swatch: theme('colors.mist.DEFAULT');
+    }
+
+    [data-status='in_progress'] {
+        @apply bg-mist-light;
+        --swatch: theme('colors.lavender');
+    }
+
+    [data-status='done'] {
+        @apply bg-pine-pale;
+        --swatch: theme('colors.pine.soft');
+    }
+}

@@ -17,4 +17,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// Component overview, only on a developer's machine.
+if (app()->isLocal()) {
+    Route::view('/ui', 'ui')->middleware('auth')->name('ui');
+}
+
 require __DIR__.'/auth.php';
